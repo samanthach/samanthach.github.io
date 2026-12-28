@@ -9,9 +9,8 @@ Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built 
 | Layer | Tools |
 | --- | --- |
 | Framework | [Astro](https://astro.build) 4.x |
-| Styling | Tailwind CSS, `@tailwindcss/typography` |
-| Content | Astro Content Collections (Markdown / MDX) |
-| Integrations | MDX, RSS, sitemap |
+| Styling | Tailwind CSS |
+| Integrations | Sitemap |
 | Hosting | [GitHub Pages](https://pages.github.com/) (`gh-pages` branch) |
 
 ## Project structure
@@ -19,13 +18,11 @@ Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built 
 ```
 ├── public/              # Static assets copied as-is into the build (favicon, images)
 ├── src/
-│   ├── components/      # Astro UI components (Nav, Footer, Hero, etc.)
-│   ├── content/         # Markdown content (blog, projects, pages)
-│   ├── data/            # Site-wide config (title, social links)
+│   ├── components/      # Astro UI components (Nav, Footer, etc.)
+│   ├── data/            # Site-wide config (social links)
 │   ├── layouts/         # Page layouts
 │   ├── pages/           # File-based routes
-│   ├── styles/          # Global CSS
-│   └── utils/           # Helpers
+│   └── styles/          # Global CSS
 ├── astro.config.mjs     # Astro config (site URL, integrations, `outDir: dist`)
 ├── tailwind.config.cjs
 └── package.json         # Scripts including build & deploy
@@ -34,8 +31,7 @@ Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built 
 **Key files for customization:**
 
 - `src/pages/index.astro` — Home page copy
-- `src/data/site-config.ts` — Site metadata and social links
-- `src/content/` — Blog posts, projects, and static pages (About, Contact, etc.)
+- `src/data/site-config.ts` — Footer social links
 - `astro.config.mjs` — Production site URL (`site: 'https://samanthach.github.io'`)
 
 ## Prerequisites

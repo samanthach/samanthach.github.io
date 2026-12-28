@@ -10,7 +10,7 @@
         "astro": "astro",
         "predeploy": "npm run build",
         "postbuild": "touch dist/.nojekyll",
-        "deploy": "gh-pages -d dist"
+        "deploy": "gh-pages -d dist --dotfiles"
     },
     "dependencies": {
         "@astrojs/mdx": "^3.1.5",

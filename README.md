@@ -114,7 +114,7 @@ All work happens on `main`. When you are ready to publish:
 
    - `predeploy` → `npm run build` — Astro builds the site into `dist/`
    - `postbuild` → creates `dist/.nojekyll` (required so GitHub does not run Jekyll and ignore paths like `_astro/`)
-   - `deploy` → `gh-pages -d dist` — pushes the contents of `dist/` to the `gh-pages` branch
+   - `deploy` → `gh-pages -d dist --dotfiles` — pushes the contents of `dist/` to the `gh-pages` branch (`--dotfiles` is required, otherwise `.nojekyll` is skipped and the live site loses its CSS and JS)
 
 4. **Confirm success**
 
@@ -140,7 +140,7 @@ npm run deploy
 
 ### `.nojekyll` missing on the live site
 
-The build should add this automatically (`postbuild` in `package.json`). If assets under `_astro/` fail to load, add `.nojekyll` at the root of `gh-pages`:
+The build creates this file (`postbuild` in `package.json`) and the `--dotfiles` flag in the `deploy` script publishes it. If assets under `_astro/` fail to load, add `.nojekyll` at the root of `gh-pages`:
 
 ```bash
 git fetch origin gh-pages
@@ -163,10 +163,6 @@ git checkout main
 git branch -D gh-pages
 npm run deploy
 ```
-
-### GitHub Actions workflow (`.github/workflows/static.yml`)
-
-A workflow exists that deploys on push to `main`, but it uploads the **repository root** without running `npm run build`. **The supported production path is `npm run deploy` to the `gh-pages` branch**, which matches how the live site is built today. If you want CI-based deploys later, the workflow should install Node, run `npm ci && npm run build`, and upload the `dist/` folder as the Pages artifact.
 
 ## Available scripts
 

@@ -1,98 +1,118 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+    color-scheme: light;
+    --bg: #faf6ec;
+    --ink: #2b3d4f;
+    --soft: #cbd8e2;
+    --blue: #7d98af;
+}
 
-@layer base {
-    :root {
-        --color-text-main: 23 23 23; /* #171717 */
-        --color-bg-main: 242 241 236; /* #F2F1EC */
-        --color-bg-muted: 234 233 225; /* #EAE9E1 */
-        --color-border-main: 23 23 23; /* #171717 */
-    }
-    html.dark {
-        --color-text-main: 242 241 236; /* #F2F1EC */
-        --color-bg-main: 23 23 23; /* #171717 */
-        --color-bg-muted: 36 36 36; /* #242424 */
-        --color-border-main: 242 241 236; /* #F2F1EC */
+html.dark {
+    color-scheme: dark;
+    --bg: #1c2833;
+    --ink: #f3eee2;
+    --soft: #3a5064;
+    --blue: #7d98af;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+        17px/1.55 'Schibsted Grotesk',
+        system-ui,
+        sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+h3 {
+    font-size: 21px;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: max(5vw, 16px);
+}
+
+/* Section title on the left, content on the right */
+.section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 28px clamp(24px, 5vw, 64px);
+    padding-block: clamp(44px, 6vw, 84px);
+}
+
+:where(.section ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 760px) {
+    .section {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-.body {
-    .greeting {
-        font-size: 40px;
-        margin-bottom: 20px;
-    }
-
-    .header {
-        font-size: 24px;
-        margin-bottom: 20px;
-        @media screen and (min-width: 1024px) {
-            font-size: 30px;
-        }
-    }
-
-    .intro-paragraph {
-        font-size: 16px;
-        margin-bottom: 15px;
-
-        @media screen and (min-width: 1024px) {
-        font-size: 18px;
-        }
-    }
-
-    .link {
-    position: relative;
-    display: inline-block; /* Ensures the element's width fits its content */
-    z-index: 0; /* Establishes a new stacking context */
-    }
-
-    .link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: 70%; /* Initially positioned just below the text */
-    background-color: #ddbdfc;
-    z-index: -1; /* Places the pseudo-element behind the text */
-    transition: top 0.55s ease; /* Transition duration increased to 1s for a slower effect */
-    }
-
-    .link:hover::after {
-    top: 0; /* Animate to cover the full height of the element */
-    }
+/* Highlighter link that fills in on hover */
+.mark {
+    background: linear-gradient(var(--soft), var(--soft)) 0 100% / 100% 30% no-repeat;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-size 0.35s ease;
 }
 
-.waving-hand {
-  display: inline-block;
-  font-size: 2rem; /* Adjust size as needed */
-  animation: wave 2.5s infinite; /* Animation lasts 2.5s, repeats infinitely */
-  transform-origin: 70% 70%; /* Pivot around the base of the hand */
+.mark:hover {
+    background-size: 100% 100%;
 }
 
-@keyframes wave {
-  0% {
-    transform: rotate(0deg);
-  }
-  10% {
-    transform: rotate(14deg);
-  }
-  20% {
-    transform: rotate(-8deg);
-  }
-  30% {
-    transform: rotate(14deg);
-  }
-  40% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  60% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .mark {
+        transition: none;
+    }
 }

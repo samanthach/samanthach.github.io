@@ -1,0 +1,91 @@
+---
+import { results } from '../data/site';
+---
+
+<section class="wrap section" id="work">
+    <h2>Work</h2>
+    <div>
+        <article>
+            <h3>CNN</h3>
+            <p class="role">Software Engineer, Ad Experience, July 2025 to present</p>
+            <p>
+                I work on the ad experience across CNN's website and its iOS and Android apps. I build and test ad features, fix issues with how ads load, and
+                work closely with product and design.
+            </p>
+            <p>
+                I led engineering for a multi-year redesign of ads across seven parts of the website, from the homepage to Election Center, now complete. For
+                that project, I planned the phased rollout and was the engineering contact for revenue teams and outside ad partners.
+            </p>
+        </article>
+
+        <article>
+            <h3>Business Insider</h3>
+            <p class="role">Software Engineer I, II and III, September 2020 to June 2025</p>
+            <p>I spent nearly five years building features for story pages, the homepage and video for the Business Insider brand.</p>
+            <dl>
+                {results.map(({ figure, text }) => (
+                    <div>
+                        <dt>{figure}</dt>
+                        <dd>{text}</dd>
+                    </div>
+                ))}
+            </dl>
+        </article>
+
+        <article>
+            <h3>Tools</h3>
+            <p>JavaScript, React, Vue, Node.js, Express, CSS, Python, Java, Swift and Kotlin</p>
+        </article>
+    </div>
+</section>
+
+<section class="wrap section" id="education">
+    <h2>Education</h2>
+    <div>
+        <article>
+            <h3>Boston University</h3>
+            <p>MBA, fully online program, expected June 2028</p>
+        </article>
+        <article>
+            <h3>Cornell University</h3>
+            <p>Master's and bachelor's in information science, focused on data science and user experience design</p>
+        </article>
+    </div>
+</section>
+
+<style>
+    article + article {
+        margin-top: 40px;
+    }
+    #education article + article {
+        margin-top: 24px;
+    }
+    p + p:not(.role) {
+        margin-top: 12px;
+    }
+    .role {
+        margin: 4px 0 12px;
+        opacity: 0.8;
+    }
+    dl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 28px;
+        margin: 28px 0 0;
+    }
+    dt {
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+    dd {
+        margin: 6px 0 0;
+        font-size: 15px;
+    }
+    @media (max-width: 560px) {
+        dl {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

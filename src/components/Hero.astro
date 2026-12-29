@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import memoji from '../assets/memoji.png';
+import { links } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="wrap">
+    <a class="name" href="#top">Samantha Chu</a>
+    <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#community">Community</a>
+        <a href="#art">Art</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <ThemeToggle />
+</header>
+
+<section class="hero wrap" id="top">
+    <div>
+        <h1>I build the pages people read the news on.</h1>
+        <p>
+            Hi, I'm Samantha, a software engineer at CNN in New York. I studied both data science and user
+            experience design, and I use both to build better products.
+        </p>
+        <div class="actions">
+            <a class="mark" href={links.resume} target="_blank">View resume</a>
+            <a class="mark" href={links.email}>Email me</a>
+        </div>
+    </div>
+    <Image class="memoji" src={memoji} alt="Samantha's memoji" width={320} loading="eager" />
+</section>
+
+<style>
+    header {
+        display: flex;
+        align-items: center;
+        gap: 8px 28px;
+        padding-block: 18px;
+    }
+    header a {
+        padding-block: 10px;
+        text-decoration: none;
+    }
+    .name {
+        margin-right: auto;
+        font-weight: 600;
+    }
+    nav {
+        display: flex;
+        gap: 24px;
+    }
+    nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 88px);
+        align-items: center;
+        padding-block: clamp(28px, 5vw, 72px) clamp(44px, 6vw, 84px);
+    }
+    h1 {
+        font-size: clamp(36px, 4.8vw, 60px);
+        line-height: 1.06;
+    }
+    p {
+        max-width: 34em;
+        margin: 24px 0 28px;
+        font-size: 18px;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 28px;
+    }
+    .memoji {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+        justify-self: center;
+    }
+    @media (max-width: 760px) {
+        .hero {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .memoji {
+            order: -1;
+            width: 200px;
+            justify-self: start;
+        }
+    }
+    @media (max-width: 560px) {
+        header {
+            flex-wrap: wrap;
+            padding-bottom: 0;
+        }
+        nav {
+            order: 3;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+        }
+    }
+</style>

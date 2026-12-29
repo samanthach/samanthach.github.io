@@ -1,0 +1,141 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { artworks } from '../data/art';
+
+const firstShown = 9;
+const pieces = await Promise.all(
+    artworks.map(async (art) => ({ ...art, full: (await getImage({ src: art.image, width: Math.min(1600, art.image.width) })).src }))
+);
+const groups = [pieces.slice(0, firstShown), pieces.slice(firstShown)].filter((group) => group.length > 0);
+---
+
+<section class="wrap section" id="art">
+    <h2>Art</h2>
+    <div>
+        <p>
+            I drew these digital portraits on commission in 2020, as part of a campaign to support the Black Lives Matter movement. I donated 100% of the
+            proceeds to nonprofits like the ACLU.
+        </p>
+        {
+            groups.map((group, index) => {
+                const grid = (
+                    <div class="gallery">
+                        {group.map(({ image, alt, position, full }) => (
+                            <a href={full}>
+                                <Image
+                                    src={image}
+                                    alt={alt}
+                                    widths={[300, 500, 800]}
+                                    sizes="(max-width: 560px) 45vw, 250px"
+                                    style={position && `object-position:${position}`}
+                                />
+                            </a>
+                        ))}
+                    </div>
+                );
+                return index === 0 ? (
+                    grid
+                ) : (
+                    <details>
+                        <summary>
+                            <span class="mark closed">Show all {pieces.length}</span>
+                            <span class="mark opened">Show fewer</span>
+                        </summary>
+                        {grid}
+                    </details>
+                );
+            })
+        }
+    </div>
+    <dialog aria-label="Illustration">
+        <img alt="" />
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+</section>
+
+<style>
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+    }
+    .gallery img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+    details {
+        margin-top: 24px;
+    }
+    summary {
+        display: inline-block;
+        padding: 8px 0;
+        cursor: pointer;
+        list-style: none;
+    }
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    details[open] .closed,
+    details:not([open]) .opened {
+        display: none;
+    }
+    details .gallery {
+        margin-top: 16px;
+    }
+    dialog {
+        max-width: none;
+        max-height: none;
+        padding: 0;
+        border: 0;
+        background: none;
+        text-align: center;
+    }
+    dialog::backdrop {
+        background: rgb(28 40 51 / 0.94);
+    }
+    dialog img {
+        display: block;
+        max-width: 92vw;
+        max-height: 82vh;
+        border-radius: 6px;
+    }
+    dialog button {
+        margin-top: 14px;
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 6px;
+        background: #cbd8e2;
+        color: #2b3d4f;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    @media (max-width: 560px) {
+        .gallery {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+    }
+</style>
+
+<script>
+    const dialog = document.querySelector<HTMLDialogElement>('#art dialog');
+    const picture = dialog?.querySelector('img');
+    document.querySelectorAll<HTMLAnchorElement>('.gallery a').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            if (!dialog || !picture || event.metaKey || event.ctrlKey) return;
+            event.preventDefault();
+            picture.src = link.href;
+            picture.alt = link.querySelector('img')?.alt ?? '';
+            dialog.showModal();
+        });
+    });
+    dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+</script>

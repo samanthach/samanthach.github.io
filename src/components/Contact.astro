@@ -1,0 +1,42 @@
+---
+import { links } from '../data/site';
+---
+
+<footer id="contact">
+    <div class="wrap section">
+        <h2>Contact</h2>
+        <div>
+            <p>
+                <a href={links.email}>Send me an email</a> or find me on <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>. When I'm offline,
+                I love to cook, read and dogsit.
+            </p>
+            <ul>
+                <li><a href={links.resume} target="_blank">Resume</a></li>
+                <li><a href={links.medium} target="_blank" rel="noopener">Medium</a></li>
+                <li><a href={links.literal} target="_blank" rel="noopener">Literal</a></li>
+            </ul>
+            <small>&copy; {new Date().getFullYear()} Made with ♥️ by Samantha Chu</small>
+        </div>
+    </div>
+</footer>
+
+<style>
+    footer {
+        background: var(--soft);
+    }
+    a {
+        text-underline-offset: 4px;
+    }
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+        margin: 20px 0 28px;
+    }
+    li {
+        padding-block: 8px;
+    }
+    small {
+        font-size: 14px;
+    }
+</style>

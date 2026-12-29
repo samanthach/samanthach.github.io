@@ -1,15 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
     site: 'https://samanthach.github.io',
-    integrations: [
-        sitemap(),
-        tailwind({
-            applyBaseStyles: false
-        })
-    ],
-    outDir: 'dist', 
+    integrations: [sitemap()],
+    devToolbar: { enabled: false }
 });

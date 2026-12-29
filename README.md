@@ -1,6 +1,6 @@
 # samanthach.github.io
 
-Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built with [Astro](https://astro.build) and styled with [Tailwind CSS](https://tailwindcss.com). The project is based on the [Dante](https://github.com/JustGoodUI/dante-astro-theme) Astro theme.
+Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built with [Astro](https://astro.build). The project started from the [Dante](https://github.com/JustGoodUI/dante-astro-theme) Astro theme.
 
 **Live site:** https://samanthach.github.io
 
@@ -9,7 +9,7 @@ Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built 
 | Layer | Tools |
 | --- | --- |
 | Framework | [Astro](https://astro.build) 4.x |
-| Styling | Tailwind CSS |
+| Styling | Plain CSS, scoped to each component |
 | Integrations | Sitemap |
 | Hosting | [GitHub Pages](https://pages.github.com/) (`gh-pages` branch) |
 
@@ -18,20 +18,22 @@ Personal portfolio site for [Samantha Chu](https://samanthach.github.io), built 
 ```
 ├── public/              # Static assets copied as-is into the build (favicon, images)
 ├── src/
-│   ├── components/      # Astro UI components (Nav, Footer, etc.)
-│   ├── data/            # Site-wide config (social links)
+│   ├── assets/          # Memoji, plus artwork in assets/art/
+│   ├── components/      # One file per page section
+│   ├── data/            # Links, results, community and artwork details
 │   ├── layouts/         # Page layouts
 │   ├── pages/           # File-based routes
 │   └── styles/          # Global CSS
 ├── astro.config.mjs     # Astro config (site URL, integrations, `outDir: dist`)
-├── tailwind.config.cjs
 └── package.json         # Scripts including build & deploy
 ```
 
 **Key files for customization:**
 
-- `src/pages/index.astro` — Home page copy
-- `src/data/site-config.ts` — Footer social links
+- `src/components/` — Page copy, one file per section
+- `src/data/site.ts` — Links, results and community entries
+- `src/assets/art/` — Drop in JPG, PNG or WebP files and they appear in the Art section, in file name order. The first nine show by default. Add a description for each in `artDetails` in `src/data/site.ts`
+- `public/samantha-chu-resume.pdf` — Resume
 - `astro.config.mjs` — Production site URL (`site: 'https://samanthach.github.io'`)
 
 ## Prerequisites

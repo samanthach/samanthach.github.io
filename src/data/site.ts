@@ -8,7 +8,6 @@ export const links = {
 
 export const results = [
     { figure: '24', text: 'A/B tests on content recommendations, 67% of which raised pageviews per session' },
-    { figure: '+16%', text: 'click-through on premium story features, with 9% deeper scrolling' },
     { figure: '+4.1%', text: 'click-through after reorganizing the top of the homepage' }
 ];
 
